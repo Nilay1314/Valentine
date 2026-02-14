@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .slideshow {
+            width: 320px;
+            height: 420px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            margin-top: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+    </style>
+    <title>Cutie ❤️</title>
+</head>
+<body>
+
+<div class="page">
+
+    <h1 style="font-family: 'Dancing Script', cursive;">
+        Our Beautiful Moments ❤️ <br>
+        It's a Slideshow wait before pressing next
+    </h1>
+
+    <div class="slideshow">
+
+        <!-- ADD YOUR PHOTOS HERE -->
+
+        <div class="slide active">
+            <img src="photo1.jpg">
+        </div>
+
+        <div class="slide">
+            <img src="photo2.jpg">
+        </div>
+
+        <div class="slide">
+            <img src="photo3.jpg">
+        </div>
+
+    </div>
+
+    <button class="yes-btn" onclick="window.location.href='page4.html'" style="margin-top:25px;">
+        Next ❤️
+    </button>
+
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let index = 0;
+
+setInterval(() => {
+    slides[index].classList.remove('active');
+    index = (index + 1) % slides.length;
+    slides[index].classList.add('active');
+}, 2500);
+</script>
+
+</body>
+</html>
